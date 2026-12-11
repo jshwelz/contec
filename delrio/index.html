@@ -195,7 +195,6 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "delrio-coupon";
     const form = document.getElementById("signup");
     const status = document.getElementById("status");
     const coupon = document.getElementById("coupon");
@@ -254,14 +253,8 @@
         status.textContent = problem;
         return;
       }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
       showCoupon(record);
     });
-
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (saved && saved.code && saved.name) showCoupon(saved);
-    } catch (err) {}
   </script>
 </body>
 </html>
