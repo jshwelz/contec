@@ -92,8 +92,10 @@
     .nav-right {
       display: flex;
       align-items: center;
+      flex-wrap: nowrap;
       gap: 1.5rem;
     }
+    .lang-toggle, .menu-toggle { flex: none; }
     .nav-links {
       display: flex;
       align-items: center;
@@ -244,17 +246,30 @@
       letter-spacing: 0.04em;
     }
     .card h3 { font-size: 1.25rem; margin: 0.45rem 0 0.7rem; }
-    .card p { color: var(--slate); font-size: 0.94rem; margin-bottom: 1.1rem; }
+    .card p { color: var(--slate); font-size: 0.94rem; line-height: 1.45; margin-bottom: 1rem; }
     .card ul {
       list-style: none;
       margin-top: auto;
       border-top: 1px solid #f1f5f9;
-      padding-top: 0.75rem;
-      font-size: 0.88rem;
+      padding-top: 0.7rem;
+      font-size: 0.9rem;
       color: var(--navy);
     }
-    .card li { padding: 0.32rem 0; }
-    .card li::before { content: "• "; color: var(--accent); font-weight: 700; }
+    .card li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.42rem 0;
+    }
+    .card li::before {
+      content: "";
+      width: 0.42rem;
+      height: 0.42rem;
+      margin-top: 0.45rem;
+      border-radius: 99px;
+      background: var(--accent);
+      flex: none;
+    }
 
     .value-panel {
       background: var(--navy);
@@ -278,11 +293,55 @@
       color: #e2e8f0;
     }
     .value-panel .badge { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.25rem;
+    }
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.45rem;
+    }
+    .trust-card h3 { font-size: 1.05rem; margin-bottom: 0.75rem; }
+    .trust-card ul { list-style: none; display: grid; gap: 0.5rem; }
+    .trust-card li { color: var(--slate); font-size: 0.92rem; padding-left: 0.95rem; position: relative; }
+    .trust-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 99px;
+      background: var(--accent);
+    }
 
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.15rem;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 0.42rem 0.8rem;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.4rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
     }
     .photo-card {
       background: var(--surface);
@@ -290,16 +349,25 @@
       border-radius: var(--radius);
       overflow: hidden;
     }
+    .photo-card.is-hidden { display: none; }
     .photo-card img {
       width: 100%;
-      height: 230px;
+      height: 168px;
       object-fit: cover;
       display: block;
       background: #e2e8f0;
     }
-    .photo-caption { padding: 1.1rem 1.25rem; }
-    .photo-caption strong { display: block; font-size: 1rem; margin-bottom: 0.25rem; }
-    .photo-caption span { font-size: 0.88rem; color: var(--slate); }
+    .photo-caption { padding: 0.7rem 0.85rem 0.8rem; }
+    .photo-kicker {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.15rem;
+    }
+    .photo-caption strong { display: block; font-size: 0.92rem; line-height: 1.35; }
 
     .quote-box {
       background: var(--surface);
@@ -310,10 +378,17 @@
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 2rem;
     }
-    .contact-lines { margin-top: 1.25rem; display: grid; gap: 0.35rem; }
+    .contact-lines { margin-top: 1rem; display: grid; gap: 0.35rem; }
     .contact-lines a { color: var(--accent-dark); font-weight: 600; text-decoration: none; }
     .contact-lines a:hover { text-decoration: underline; }
-    form { display: grid; gap: 0.95rem; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .contact-actions .btn { padding: 0.62rem 1rem; font-size: 0.9rem; }
+    form { display: grid; gap: 0.85rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .field { display: grid; gap: 0.32rem; font-size: 0.8rem; font-weight: 700; color: var(--slate); }
+    .field.is-invalid input,
+    .field.is-invalid select,
+    .field.is-invalid textarea { border-color: #b91c1c; }
     input, select, textarea {
       width: 100%;
       padding: 0.75rem 0.95rem;
@@ -331,10 +406,22 @@
     .form-status {
       font-size: 0.9rem;
       font-weight: 600;
-      color: var(--emerald);
       min-height: 1.25rem;
     }
-    .form-status.error { color: #b91c1c; }
+    .form-status.is-success {
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+    }
+    .form-status.error {
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+    }
     .hp {
       position: absolute;
       left: -9999px;
@@ -392,7 +479,14 @@
         width: 100%;
         padding: 0.7rem 0.9rem;
         font-size: 0.9rem;
+        white-space: normal;
+        text-align: center;
       }
+      .hero-actions .btn { width: 100%; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 821px) {
+      .nav-links a.btn { white-space: nowrap; }
     }
   </style>
 </head>
@@ -460,49 +554,49 @@
         <div class="services-grid">
           <article class="card">
             <span class="card-tag mono" data-i18n="s1_tag">01 / Refrigerantes</span>
-            <h3 data-i18n="s1_title">Gestión Integral de Sustancias Refrigerantes</h3>
-            <p data-i18n="s1_desc">Evitamos la liberación de gases a la atmósfera mediante procesos controlados de recuperación, custodia y acondicionamiento.</p>
+            <h3 data-i18n="s1_title">Gestión de sustancias refrigerantes</h3>
+            <p data-i18n="s1_desc">Recuperación, custodia y acondicionamiento para evitar emisiones.</p>
             <ul>
-              <li data-i18n="s1_i1">Recuperación de gases refrigerantes</li>
-              <li data-i18n="s1_i2">Reciclaje y regeneración de refrigerantes</li>
-              <li data-i18n="s1_i3">Recolección, transporte, acopio y custodia</li>
-              <li data-i18n="s1_i4">Manejo de sustancias agotadoras de la capa de ozono (SAO) y otros refrigerantes</li>
+              <li data-i18n="s1_i1">Recuperación de gases</li>
+              <li data-i18n="s1_i2">Reciclaje y regeneración</li>
+              <li data-i18n="s1_i3">Recolección, transporte y custodia</li>
+              <li data-i18n="s1_i4">Manejo de SAO y otros refrigerantes</li>
             </ul>
           </article>
 
           <article class="card">
             <span class="card-tag mono" data-i18n="s2_tag">02 / Equipos Frigoríficos</span>
-            <h3 data-i18n="s2_title">Gestión y Disposición de Equipos Frigoríficos</h3>
-            <p data-i18n="s2_desc">Plantel especializado para recepción, evaluación y tratamiento ambientalmente viable de equipos RAC fuera de servicio.</p>
+            <h3 data-i18n="s2_title">Disposición de equipos frigoríficos</h3>
+            <p data-i18n="s2_desc">Recepción, evaluación y tratamiento de equipos RAC fuera de servicio.</p>
             <ul>
-              <li data-i18n="s2_i1">Recolección, transporte, recepción, acopio y almacenamiento</li>
-              <li data-i18n="s2_i2">Evaluación técnica, recuperación de refrigerantes y desagregación</li>
-              <li data-i18n="s2_i3">Separación y recuperación de componentes y materiales aprovechables</li>
-              <li data-i18n="s2_i4">Conversión, reconversión y reconstrucción según viabilidad técnica</li>
+              <li data-i18n="s2_i1">Recolección, transporte y acopio</li>
+              <li data-i18n="s2_i2">Evaluación y recuperación de gas</li>
+              <li data-i18n="s2_i3">Separación de materiales aprovechables</li>
+              <li data-i18n="s2_i4">Reconversión cuando es viable</li>
             </ul>
           </article>
 
           <article class="card">
             <span class="card-tag mono" data-i18n="s3_tag">03 / Refrigeración y Climatización</span>
-            <h3 data-i18n="s3_title">Refrigeración Industrial y Comercial</h3>
-            <p data-i18n="s3_desc">Instalación, mantenimiento preventivo y correctivo para sistemas críticos de frío y climatización.</p>
+            <h3 data-i18n="s3_title">Refrigeración y climatización</h3>
+            <p data-i18n="s3_desc">Instalación y mantenimiento de frío industrial, comercial y climatización.</p>
             <ul>
-              <li data-i18n="s3_i1">Sistemas industriales, comerciales y domésticos, incluyendo amoníaco (NH3)</li>
-              <li data-i18n="s3_i2">Sistemas de agua fría (Chillers), expansión directa y VRF</li>
-              <li data-i18n="s3_i3">Diseño y fabricación de ductería e intercambiadores de casco y tubo</li>
-              <li data-i18n="s3_i4">Mantenimiento preventivo y correctivo de equipos RAC</li>
+              <li data-i18n="s3_i1">Sistemas con amoníaco (NH3)</li>
+              <li data-i18n="s3_i2">Chillers, expansión directa y VRF</li>
+              <li data-i18n="s3_i3">Ductería e intercambiadores de casco y tubo</li>
+              <li data-i18n="s3_i4">Mantenimiento preventivo y correctivo</li>
             </ul>
           </article>
 
           <article class="card">
             <span class="card-tag mono" data-i18n="s4_tag">04 / Ingeniería</span>
-            <h3 data-i18n="s4_title">Ingeniería Mecánica, Industrial y Electromecánica</h3>
-            <p data-i18n="s4_desc">Soporte especializado en estructuras, tuberías, montajes y sistemas eléctricos para plantas y comercios.</p>
+            <h3 data-i18n="s4_title">Ingeniería electromecánica</h3>
+            <p data-i18n="s4_desc">Estructuras, tuberías, montajes y sistemas eléctricos.</p>
             <ul>
               <li data-i18n="s4_i1">Soldadura TIG, argón y eléctrica</li>
-              <li data-i18n="s4_i2">Fabricación y reparación de estructuras metálicas, tanques y maquinaria</li>
-              <li data-i18n="s4_i3">Tuberías industriales, transporte de fluidos y montajes electromecánicos</li>
-              <li data-i18n="s4_i4">Electricidad industrial y comercial y mantenimiento eléctrico/mecánico</li>
+              <li data-i18n="s4_i2">Estructuras, tanques y maquinaria</li>
+              <li data-i18n="s4_i3">Tuberías y montajes electromecánicos</li>
+              <li data-i18n="s4_i4">Electricidad industrial y comercial</li>
             </ul>
           </article>
         </div>
@@ -514,15 +608,35 @@
         <div class="value-panel">
           <div>
             <span class="badge mono" data-i18n="vp_badge">NUESTRA PROPUESTA DE VALOR</span>
-            <h2 data-i18n="vp_title">Un aliado estratégico para la gestión responsable de sus activos RAC.</h2>
-            <p data-i18n="vp_p1">En CONTEC buscamos convertirnos en un aliado estratégico para las empresas en Honduras que requieren soluciones confiables en la gestión de sus equipos frigoríficos, sustancias refrigerantes y operaciones industriales.</p>
-            <p data-i18n="vp_p2">Centralizamos en un solo proveedor la recolección, transporte, recuperación, almacenamiento, tratamiento y gestión de equipos fuera de servicio, adaptándonos a las necesidades de cada cliente.</p>
+            <h2 data-i18n="vp_title">Una sola cadena de custodia, de la planta al registro.</h2>
+            <p data-i18n="vp_p1">CONTEC concentra la evaluación, la recuperación y la disposición para que cada trabajo tenga un responsable técnico y un registro continuo.</p>
+            <p data-i18n="vp_p2">El resultado para el cliente es menos riesgo ambiental y regulatorio, y menos interrupciones cuando el frío o la planta no pueden parar.</p>
           </div>
           <ul class="value-list">
-            <li data-i18n="vp_l1"><strong>Buenas prácticas ambientales:</strong> Prevención activa de emisiones de refrigerantes a la atmósfera.</li>
-            <li data-i18n="vp_l2"><strong>Aprovechamiento responsable:</strong> Separación de materiales aprovechables y reconstrucción o reconversión cuando es viable.</li>
-            <li data-i18n="vp_l3"><strong>Continuidad operativa:</strong> Respuesta técnica integral en refrigeración industrial, comercial y electromecánica.</li>
+            <li data-i18n="vp_l1"><strong>Cadena de custodia única:</strong> Un solo equipo, desde la evaluación hasta el registro de disposición.</li>
+            <li data-i18n="vp_l2"><strong>Menor riesgo ambiental y regulatorio:</strong> Recuperación controlada y disposición responsable, con respaldo del trabajo.</li>
+            <li data-i18n="vp_l3"><strong>Continuidad operativa:</strong> Respuesta técnica cuando un sistema de frío no puede detenerse.</li>
+            <li data-i18n="vp_l4"><strong>Trazabilidad técnica:</strong> Evaluación previa, custodia controlada y registro de recuperación y disposición.</li>
           </ul>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card">
+            <h3 data-i18n="trust_sectors_title">Sectores atendidos</h3>
+            <ul>
+              <li data-i18n="trust_s1">Plantas industriales y procesadoras</li>
+              <li data-i18n="trust_s2">Cuartos fríos y logística</li>
+              <li data-i18n="trust_s3">Supermercados y retail</li>
+              <li data-i18n="trust_s4">Edificios comerciales e infraestructura</li>
+            </ul>
+          </article>
+          <article class="trust-card">
+            <h3 data-i18n="trust_trace_title">Trazabilidad y respaldo técnico</h3>
+            <ul>
+              <li data-i18n="trust_t1">Evaluación técnica previa</li>
+              <li data-i18n="trust_t2">Custodia controlada</li>
+              <li data-i18n="trust_t3">Registro de recuperación y disposición responsable</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -533,271 +647,278 @@
           <h2 data-i18n="gal_title">Trabajo en Campo e Infraestructura</h2>
           <p data-i18n="gal_subtitle">Registros reales de intervención técnica en sistemas de refrigeración y equipos industriales.</p>
         </div>
+        <div class="filters" role="group" aria-label="Filtros de galería">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true" data-i18n="gal_f_all">Todos</button>
+          <button type="button" class="filter-btn" data-filter="ammonia" aria-pressed="false" data-i18n="gal_f_ammonia">Amoníaco y tubería</button>
+          <button type="button" class="filter-btn" data-filter="racks" aria-pressed="false" data-i18n="gal_f_racks">Racks y compresores</button>
+          <button type="button" class="filter-btn" data-filter="condensers" aria-pressed="false" data-i18n="gal_f_condensers">Condensadores y equipos</button>
+          <button type="button" class="filter-btn" data-filter="disposal" aria-pressed="false" data-i18n="gal_f_disposal">Disposición y campo</button>
+        </div>
         <div class="gallery-grid">
-          <figure class="photo-card">
-            <img src="assets/img/ammonia-piping.jpg" alt="Tuberías de amoníaco y enchaquetado" data-i18n-alt="gal_1_alt" />
+          <figure class="photo-card" data-cat="ammonia">
+            <img src="assets/img/ammonia-piping.jpg" alt="Tuberías y sistemas de amoníaco" data-i18n-alt="g_piping" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_1_title">Tuberías y Sistemas de Amoníaco</strong>
-              <span data-i18n="gal_1_desc">Enchaquetado y montajes industriales en planta.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_ammonia">Amoníaco y tubería</span>
+              <strong data-i18n="g_piping">Tuberías y sistemas de amoníaco</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/bitzer-rack.jpg" alt="Servicio a compresor Bitzer en rack R-507" data-i18n-alt="gal_2_alt" />
+          <figure class="photo-card" data-cat="ammonia">
+            <img src="assets/img/ammonia-plant.jpg" alt="Sala de máquinas con tubería azul" data-i18n-alt="g_plant" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_2_title">Servicio en Rack R507 y Compresores</strong>
-              <span data-i18n="gal_2_desc">Intervención técnica especializada en sistemas para cuartos fríos.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_ammonia">Amoníaco y tubería</span>
+              <strong data-i18n="g_plant">Sala de máquinas con tubería azul</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/evaporative-condenser.jpg" alt="Mantenimiento de condensador evaporativo y aspas" data-i18n-alt="gal_3_alt" />
+          <figure class="photo-card" data-cat="ammonia">
+            <img src="assets/img/ammonia-vessel.jpg" alt="Recipiente y rack de amoníaco" data-i18n-alt="g_vessel" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_3_title">Condensadores Evaporativos y Equipos Mayores</strong>
-              <span data-i18n="gal_3_desc">Reparación, aspas y mantenimiento de equipos de alta capacidad.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_ammonia">Amoníaco y tubería</span>
+              <strong data-i18n="g_vessel">Recipiente y rack de amoníaco</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/ammonia-plant.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="racks">
+            <img src="assets/img/bitzer-rack.jpg" alt="Rack Bitzer R-507" data-i18n-alt="g_bitzer_rack" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_racks">Racks y compresores</span>
+              <strong data-i18n="g_bitzer_rack">Rack Bitzer R-507</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/ammonia-vessel.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="racks">
+            <img src="assets/img/compressor-service.jpg" alt="Servicio a compresor" data-i18n-alt="g_compressor_service" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_racks">Racks y compresores</span>
+              <strong data-i18n="g_compressor_service">Servicio a compresor</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/compressor-service.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="racks">
+            <img src="assets/img/bitzer-service.jpg" alt="Compresor Bitzer en banco" data-i18n-alt="g_bitzer_service" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_racks">Racks y compresores</span>
+              <strong data-i18n="g_bitzer_service">Compresor Bitzer en banco</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/bitzer-service.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="racks">
+            <img src="assets/img/compressor-holding.jpg" alt="Compresor de holding" data-i18n-alt="g_holding" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_racks">Racks y compresores</span>
+              <strong data-i18n="g_holding">Compresor de holding</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/compressor-holding.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/evaporative-condenser.jpg" alt="Condensador evaporativo" data-i18n-alt="g_evap_cond" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_evap_cond">Condensador evaporativo</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/cooling-tower.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/cooling-tower.jpg" alt="Torre de enfriamiento" data-i18n-alt="g_tower" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_tower">Torre de enfriamiento</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/condenser-fan.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/condenser-fan.jpg" alt="Aspas de condensador" data-i18n-alt="g_fan" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_fan">Aspas de condensador</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/condenser-housing.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/condenser-housing.jpg" alt="Carcasa de condensador" data-i18n-alt="g_housing" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_housing">Carcasa de condensador</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/chiller-service.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/chiller-service.jpg" alt="Chiller con paneles abiertos" data-i18n-alt="g_chiller" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_chiller">Chiller con paneles abiertos</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/condensing-unit.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/condensing-unit.jpg" alt="Unidad condensadora" data-i18n-alt="g_cond_unit" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_cond_unit">Unidad condensadora</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/evaporator-coils.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/field-08.jpg" alt="Bancada de condensadoras" data-i18n-alt="g_bank" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_bank">Bancada de condensadoras</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/panel-scrap.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/field-09.jpg" alt="Pasillo de condensadoras" data-i18n-alt="g_walkway" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_walkway">Pasillo de condensadoras</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/disassembly-panels.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/field-10.jpg" alt="Condensadoras en muelle" data-i18n-alt="g_dock" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_dock">Condensadoras en muelle</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/equipment-scrap.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/field-11.jpg" alt="Lavado de serpentín" data-i18n-alt="g_coil_wash" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_coil_wash">Lavado de serpentín</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/solar-field.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/field-12.jpg" alt="Limpieza de condensador" data-i18n-alt="g_cond_clean" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_cond_clean">Limpieza de condensador</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/cable-trays.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/field-13.jpg" alt="Lavado junto a tubería de proceso" data-i18n-alt="g_wash_pipe" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_wash_pipe">Lavado junto a tubería de proceso</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/electrical-panel.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/field-14.jpg" alt="Limpieza interior de chiller" data-i18n-alt="g_chiller_clean" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_chiller_clean">Limpieza interior de chiller</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-01.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="condensers">
+            <img src="assets/img/field-01.jpg" alt="Servicio a evaporador" data-i18n-alt="g_evap_service" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_condensers">Condensadores y equipos</span>
+              <strong data-i18n="g_evap_service">Servicio a evaporador</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-02.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/evaporator-coils.jpg" alt="Serpentines separados" data-i18n-alt="g_coils" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_coils">Serpentines separados</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-03.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/panel-scrap.jpg" alt="Paneles y aislamiento" data-i18n-alt="g_panels" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_panels">Paneles y aislamiento</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-04.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/disassembly-panels.jpg" alt="Despiece de gabinetes" data-i18n-alt="g_cabinets" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_cabinets">Despiece de gabinetes</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-05.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/equipment-scrap.jpg" alt="Material segregado" data-i18n-alt="g_sorted" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_sorted">Material segregado</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-06.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/field-05.jpg" alt="Acopio de serpentines" data-i18n-alt="g_coil_store" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_coil_store">Acopio de serpentines</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-07.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/field-06.jpg" alt="Retiro de unidad vertical" data-i18n-alt="g_upright" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_upright">Retiro de unidad vertical</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-08.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/field-07.jpg" alt="Recuperación en gabinete" data-i18n-alt="g_cabinet_rec" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_cabinet_rec">Recuperación en gabinete</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-09.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/field-15.jpg" alt="Lavado de gabinete comercial" data-i18n-alt="g_cab_wash" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_cab_wash">Lavado de gabinete comercial</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-10.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/field-16.jpg" alt="Condensador sucio" data-i18n-alt="g_fouled" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_fouled">Condensador sucio</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-11.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/field-17.jpg" alt="Compresor antes de limpieza" data-i18n-alt="g_before" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_before">Compresor antes de limpieza</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-12.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/field-18.jpg" alt="Compresor después de limpieza" data-i18n-alt="g_after" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_after">Compresor después de limpieza</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-13.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/field-02.jpg" alt="Recuperación con cilindros" data-i18n-alt="g_cylinders" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_cylinders">Recuperación con cilindros</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-14.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/field-03.jpg" alt="Manifold y báscula" data-i18n-alt="g_manifold" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_manifold">Manifold y báscula</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-15.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/field-04.jpg" alt="Recuperación en equipo" data-i18n-alt="g_onsite" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_onsite">Recuperación en equipo</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-16.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/solar-field.jpg" alt="Campo solar e inversores" data-i18n-alt="g_solar" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_solar">Campo solar e inversores</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-17.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/cable-trays.jpg" alt="Charolas y cableado" data-i18n-alt="g_trays" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_trays">Charolas y cableado</strong>
             </figcaption>
           </figure>
-          <figure class="photo-card">
-            <img src="assets/img/field-18.jpg" alt="Operación en campo CONTEC" data-i18n-alt="gal_more_alt" />
+          <figure class="photo-card" data-cat="disposal">
+            <img src="assets/img/electrical-panel.jpg" alt="Tablero de distribución" data-i18n-alt="g_panel" />
             <figcaption class="photo-caption">
-              <strong data-i18n="gal_more_title">Operaciones en campo</strong>
-              <span data-i18n="gal_more_desc">Registro de refrigeración, disposición de equipos e instalaciones.</span>
+              <span class="photo-kicker" data-i18n="gal_cat_disposal">Disposición y campo</span>
+              <strong data-i18n="g_panel">Tablero de distribución</strong>
             </figcaption>
           </figure>
         </div>
@@ -808,30 +929,66 @@
       <div class="container">
         <div class="quote-box">
           <div>
-            <h2 data-i18n="form_title">Solicite Información o Cotización</h2>
-            <p style="color:var(--slate); margin:0.75rem 0 1rem;" data-i18n="form_desc">Cuéntenos qué tipo de refrigerante, equipo RAC o requerimiento industrial necesita gestionar y nuestro equipo se pondrá en contacto.</p>
-            <p style="font-size:0.9rem; color:var(--slate);" data-i18n="form_note">Atención enfocada en empresas comerciales, plantas industriales y gestores de infraestructura.</p>
-            <p class="contact-address" data-i18n="addr">Bo. Guadalupe, 20 y 21 Calle, 4 ave., Sector N.E., San Pedro Sula, Honduras.</p>
+            <h2 data-i18n="form_title">Solicite información o cotización</h2>
+            <p style="color:var(--slate); margin:0.75rem 0 1rem;" data-i18n="form_desc">Indique el refrigerante, el equipo o el paro que necesita atender. Le respondemos con el siguiente paso.</p>
+            <p style="font-size:0.9rem; color:var(--slate);" data-i18n="form_note">Para plantas, cuartos fríos, retail y edificios comerciales.</p>
+            <p class="contact-address" data-contact="address">Bo. Guadalupe, 20 y 21 Calle, 4 ave., Sector N.E., San Pedro Sula, Honduras.</p>
             <div class="contact-lines">
-              <a href="tel:+50498114628">(+504) 9811-4628</a>
-              <a href="mailto:contecwn@gmail.com">contecwn@gmail.com</a>
+              <a data-contact="phone" href="tel:+50498114628">(+504) 9811-4628</a>
+              <a data-contact="email" href="mailto:contecwn@gmail.com">contecwn@gmail.com</a>
+            </div>
+            <div class="contact-actions">
+              <a class="btn btn-outline" data-contact="phone" data-i18n="cta_call" href="tel:+50498114628">Llamar</a>
+              <a class="btn btn-outline" data-contact="whatsapp" data-i18n="cta_whatsapp" href="https://wa.me/50498114628" target="_blank" rel="noopener">WhatsApp</a>
             </div>
           </div>
-          <form id="quote-form" action="https://formspree.io/contecwn@gmail.com" method="POST">
+          <form id="quote-form" action="https://formspree.io/contecwn@gmail.com" method="POST" novalidate>
             <input type="hidden" name="_subject" value="Solicitud de cotización CONTEC" />
             <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <input type="text" name="company" data-i18n-placeholder="ph_company" placeholder="Empresa y Nombre de Contacto" required />
-            <input type="email" name="email" data-i18n-placeholder="ph_email" placeholder="Correo electrónico" required />
-            <select name="service" required>
-              <option value="" data-i18n="opt_default">Seleccione el área de servicio...</option>
-              <option value="refrigerants" data-i18n="opt_1">Gestión Integral de Sustancias Refrigerantes</option>
-              <option value="equipment" data-i18n="opt_2">Gestión y Disposición de Equipos Frigoríficos</option>
-              <option value="rac" data-i18n="opt_3">Refrigeración Industrial y Comercial</option>
-              <option value="engineering" data-i18n="opt_4">Ingeniería Mecánica, Industrial y Electromecánica</option>
-            </select>
-            <textarea name="details" rows="3" data-i18n-placeholder="ph_details" placeholder="Detalles del equipo, refrigerante o alcance requerido..."></textarea>
-            <button type="submit" class="btn btn-primary" data-i18n="form_submit">Enviar Solicitud</button>
-            <div class="form-status" id="form-status" aria-live="polite"></div>
+            <div class="form-row">
+              <label class="field">
+                <span data-i18n="lbl_name">Nombre</span>
+                <input id="quote-name" name="name" type="text" autocomplete="name" required />
+              </label>
+              <label class="field">
+                <span data-i18n="lbl_company">Empresa / Planta</span>
+                <input id="quote-company" name="company" type="text" autocomplete="organization" required />
+              </label>
+            </div>
+            <div class="form-row">
+              <label class="field">
+                <span data-i18n="lbl_phone">Teléfono / WhatsApp</span>
+                <input id="quote-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required />
+              </label>
+              <label class="field">
+                <span data-i18n="lbl_email">Correo electrónico</span>
+                <input id="quote-email" name="email" type="email" autocomplete="email" required />
+              </label>
+            </div>
+            <label class="field">
+              <span data-i18n="lbl_service">Área de servicio</span>
+              <select id="quote-service" name="service" required>
+                <option value="" data-i18n="opt_default">Seleccione el área de servicio...</option>
+                <option value="refrigerants" data-i18n="opt_1">Refrigerantes</option>
+                <option value="equipment" data-i18n="opt_2">Disposición de equipos</option>
+                <option value="rac" data-i18n="opt_3">Refrigeración y climatización</option>
+                <option value="engineering" data-i18n="opt_4">Ingeniería</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="lbl_urgency">Urgencia</span>
+              <select id="quote-urgency" name="urgency" required>
+                <option value="" data-i18n="urg_default">Seleccione la urgencia...</option>
+                <option value="scheduled" data-i18n="urg_scheduled">Cotización programada</option>
+                <option value="priority" data-i18n="urg_priority">Atención prioritaria / Paro</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="lbl_details">Tipo de refrigerante, equipo o requerimiento</span>
+              <textarea id="quote-details" name="details" rows="4" required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary" data-i18n="form_submit">Enviar solicitud</button>
+            <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
           </form>
         </div>
       </div>
@@ -843,9 +1000,9 @@
       <span data-i18n="footer_text">© 2026 CONTEC. Gestión integral de refrigerantes, equipos frigoríficos e ingeniería en San Pedro Sula, Honduras.</span>
       <address class="footer-contact">
         <strong data-i18n="addr_title">San Pedro Sula</strong>
-        <span data-i18n="addr">Bo. Guadalupe, 20 y 21 Calle, 4 ave., Sector N.E., San Pedro Sula, Honduras.</span>
-        <a href="tel:+50498114628">(+504) 9811-4628</a>
-        <a href="mailto:contecwn@gmail.com">contecwn@gmail.com</a>
+        <span data-contact="address">Bo. Guadalupe, 20 y 21 Calle, 4 ave., Sector N.E., San Pedro Sula, Honduras.</span>
+        <a data-contact="phone" href="tel:+50498114628">(+504) 9811-4628</a>
+        <a data-contact="email" href="mailto:contecwn@gmail.com">contecwn@gmail.com</a>
       </address>
     </div>
   </footer>
@@ -880,69 +1037,130 @@
         services_title: "Nuestros Principales Servicios",
         services_subtitle: "Capacidades técnicas e infraestructura centralizadas para respaldar operaciones comerciales e industriales.",
         s1_tag: "01 / Refrigerantes",
-        s1_title: "Gestión Integral de Sustancias Refrigerantes",
-        s1_desc: "Evitamos la liberación de gases a la atmósfera mediante procesos controlados de recuperación, custodia y acondicionamiento.",
-        s1_i1: "Recuperación de gases refrigerantes",
-        s1_i2: "Reciclaje y regeneración de refrigerantes",
-        s1_i3: "Recolección, transporte, acopio y custodia",
-        s1_i4: "Manejo de sustancias agotadoras de la capa de ozono (SAO) y otros refrigerantes",
+        s1_title: "Gestión de sustancias refrigerantes",
+        s1_desc: "Recuperación, custodia y acondicionamiento para evitar emisiones.",
+        s1_i1: "Recuperación de gases",
+        s1_i2: "Reciclaje y regeneración",
+        s1_i3: "Recolección, transporte y custodia",
+        s1_i4: "Manejo de SAO y otros refrigerantes",
         s2_tag: "02 / Equipos Frigoríficos",
-        s2_title: "Gestión y Disposición de Equipos Frigoríficos",
-        s2_desc: "Plantel especializado para recepción, evaluación y tratamiento ambientalmente viable de equipos RAC fuera de servicio.",
-        s2_i1: "Recolección, transporte, recepción, acopio y almacenamiento",
-        s2_i2: "Evaluación técnica, recuperación de refrigerantes y desagregación",
-        s2_i3: "Separación y recuperación de componentes y materiales aprovechables",
-        s2_i4: "Conversión, reconversión y reconstrucción según viabilidad técnica",
+        s2_title: "Disposición de equipos frigoríficos",
+        s2_desc: "Recepción, evaluación y tratamiento de equipos RAC fuera de servicio.",
+        s2_i1: "Recolección, transporte y acopio",
+        s2_i2: "Evaluación y recuperación de gas",
+        s2_i3: "Separación de materiales aprovechables",
+        s2_i4: "Reconversión cuando es viable",
         s3_tag: "03 / Refrigeración y Climatización",
-        s3_title: "Refrigeración Industrial y Comercial",
-        s3_desc: "Instalación, mantenimiento preventivo y correctivo para sistemas críticos de frío y climatización.",
-        s3_i1: "Sistemas industriales, comerciales y domésticos, incluyendo amoníaco (NH3)",
-        s3_i2: "Sistemas de agua fría (Chillers), expansión directa y VRF",
-        s3_i3: "Diseño y fabricación de ductería e intercambiadores de casco y tubo",
-        s3_i4: "Mantenimiento preventivo y correctivo de equipos RAC",
+        s3_title: "Refrigeración y climatización",
+        s3_desc: "Instalación y mantenimiento de frío industrial, comercial y climatización.",
+        s3_i1: "Sistemas con amoníaco (NH3)",
+        s3_i2: "Chillers, expansión directa y VRF",
+        s3_i3: "Ductería e intercambiadores de casco y tubo",
+        s3_i4: "Mantenimiento preventivo y correctivo",
         s4_tag: "04 / Ingeniería",
-        s4_title: "Ingeniería Mecánica, Industrial y Electromecánica",
-        s4_desc: "Soporte especializado en estructuras, tuberías, montajes y sistemas eléctricos para plantas y comercios.",
+        s4_title: "Ingeniería electromecánica",
+        s4_desc: "Estructuras, tuberías, montajes y sistemas eléctricos.",
         s4_i1: "Soldadura TIG, argón y eléctrica",
-        s4_i2: "Fabricación y reparación de estructuras metálicas, tanques y maquinaria",
-        s4_i3: "Tuberías industriales, transporte de fluidos y montajes electromecánicos",
-        s4_i4: "Electricidad industrial y comercial y mantenimiento eléctrico/mecánico",
+        s4_i2: "Estructuras, tanques y maquinaria",
+        s4_i3: "Tuberías y montajes electromecánicos",
+        s4_i4: "Electricidad industrial y comercial",
         vp_badge: "NUESTRA PROPUESTA DE VALOR",
-        vp_title: "Un aliado estratégico para la gestión responsable de sus activos RAC.",
-        vp_p1: "En CONTEC buscamos convertirnos en un aliado estratégico para las empresas en Honduras que requieren soluciones confiables en la gestión de sus equipos frigoríficos, sustancias refrigerantes y operaciones industriales.",
-        vp_p2: "Centralizamos en un solo proveedor la recolección, transporte, recuperación, almacenamiento, tratamiento y gestión de equipos fuera de servicio, adaptándonos a las necesidades de cada cliente.",
-        vp_l1: "<strong>Buenas prácticas ambientales:</strong> Prevención activa de emisiones de refrigerantes a la atmósfera.",
-        vp_l2: "<strong>Aprovechamiento responsable:</strong> Separación de materiales aprovechables y reconstrucción o reconversión cuando es viable.",
-        vp_l3: "<strong>Continuidad operativa:</strong> Respuesta técnica integral en refrigeración industrial, comercial y electromecánica.",
+        vp_title: "Una sola cadena de custodia, de la planta al registro.",
+        vp_p1: "CONTEC concentra la evaluación, la recuperación y la disposición para que cada trabajo tenga un responsable técnico y un registro continuo.",
+        vp_p2: "El resultado para el cliente es menos riesgo ambiental y regulatorio, y menos interrupciones cuando el frío o la planta no pueden parar.",
+        vp_l1: "<strong>Cadena de custodia única:</strong> Un solo equipo, desde la evaluación hasta el registro de disposición.",
+        vp_l2: "<strong>Menor riesgo ambiental y regulatorio:</strong> Recuperación controlada y disposición responsable, con respaldo del trabajo.",
+        vp_l3: "<strong>Continuidad operativa:</strong> Respuesta técnica cuando un sistema de frío no puede detenerse.",
+        vp_l4: "<strong>Trazabilidad técnica:</strong> Evaluación previa, custodia controlada y registro de recuperación y disposición.",
+        trust_sectors_title: "Sectores atendidos",
+        trust_s1: "Plantas industriales y procesadoras",
+        trust_s2: "Cuartos fríos y logística",
+        trust_s3: "Supermercados y retail",
+        trust_s4: "Edificios comerciales e infraestructura",
+        trust_trace_title: "Trazabilidad y respaldo técnico",
+        trust_t1: "Evaluación técnica previa",
+        trust_t2: "Custodia controlada",
+        trust_t3: "Registro de recuperación y disposición responsable",
         gal_title: "Trabajo en Campo e Infraestructura",
         gal_subtitle: "Registros reales de intervención técnica en sistemas de refrigeración y equipos industriales.",
-        gal_1_alt: "Tuberías de amoníaco y enchaquetado",
-        gal_1_title: "Tuberías y Sistemas de Amoníaco",
-        gal_1_desc: "Enchaquetado y montajes industriales en planta.",
-        gal_2_alt: "Servicio a compresor Bitzer en rack R-507",
-        gal_2_title: "Servicio en Rack R507 y Compresores",
-        gal_2_desc: "Intervención técnica especializada en sistemas para cuartos fríos.",
-        gal_3_alt: "Mantenimiento de condensador evaporativo y aspas",
-        gal_3_title: "Condensadores Evaporativos y Equipos Mayores",
-        gal_3_desc: "Reparación, aspas y mantenimiento de equipos de alta capacidad.",
-        gal_more_alt: "Operación en campo CONTEC",
-        gal_more_title: "Operaciones en campo",
-        gal_more_desc: "Registro de refrigeración, disposición de equipos e instalaciones.",
-        form_title: "Solicite Información o Cotización",
-        form_desc: "Cuéntenos qué tipo de refrigerante, equipo RAC o requerimiento industrial necesita gestionar y nuestro equipo se pondrá en contacto.",
-        form_note: "Atención enfocada en empresas comerciales, plantas industriales y gestores de infraestructura.",
-        ph_company: "Empresa y Nombre de Contacto",
-        ph_email: "Correo electrónico",
-        ph_details: "Detalles del equipo, refrigerante o alcance requerido...",
+        gal_f_all: "Todos",
+        gal_f_ammonia: "Amoníaco y tubería",
+        gal_f_racks: "Racks y compresores",
+        gal_f_condensers: "Condensadores y equipos",
+        gal_f_disposal: "Disposición y campo",
+        gal_cat_ammonia: "Amoníaco y tubería",
+        gal_cat_racks: "Racks y compresores",
+        gal_cat_condensers: "Condensadores y equipos",
+        gal_cat_disposal: "Disposición y campo",
+        g_piping: "Tuberías y sistemas de amoníaco",
+        g_plant: "Sala de máquinas con tubería azul",
+        g_vessel: "Recipiente y rack de amoníaco",
+        g_bitzer_rack: "Rack Bitzer R-507",
+        g_compressor_service: "Servicio a compresor",
+        g_bitzer_service: "Compresor Bitzer en banco",
+        g_holding: "Compresor de holding",
+        g_evap_cond: "Condensador evaporativo",
+        g_tower: "Torre de enfriamiento",
+        g_fan: "Aspas de condensador",
+        g_housing: "Carcasa de condensador",
+        g_chiller: "Chiller con paneles abiertos",
+        g_cond_unit: "Unidad condensadora",
+        g_bank: "Bancada de condensadoras",
+        g_walkway: "Pasillo de condensadoras",
+        g_dock: "Condensadoras en muelle",
+        g_coil_wash: "Lavado de serpentín",
+        g_cond_clean: "Limpieza de condensador",
+        g_wash_pipe: "Lavado junto a tubería de proceso",
+        g_chiller_clean: "Limpieza interior de chiller",
+        g_evap_service: "Servicio a evaporador",
+        g_coils: "Serpentines separados",
+        g_panels: "Paneles y aislamiento",
+        g_cabinets: "Despiece de gabinetes",
+        g_sorted: "Material segregado",
+        g_coil_store: "Acopio de serpentines",
+        g_upright: "Retiro de unidad vertical",
+        g_cabinet_rec: "Recuperación en gabinete",
+        g_cab_wash: "Lavado de gabinete comercial",
+        g_fouled: "Condensador sucio",
+        g_before: "Compresor antes de limpieza",
+        g_after: "Compresor después de limpieza",
+        g_cylinders: "Recuperación con cilindros",
+        g_manifold: "Manifold y báscula",
+        g_onsite: "Recuperación en equipo",
+        g_solar: "Campo solar e inversores",
+        g_trays: "Charolas y cableado",
+        g_panel: "Tablero de distribución",
+        form_title: "Solicite información o cotización",
+        form_desc: "Indique el refrigerante, el equipo o el paro que necesita atender. Le respondemos con el siguiente paso.",
+        form_note: "Para plantas, cuartos fríos, retail y edificios comerciales.",
+        cta_call: "Llamar",
+        cta_whatsapp: "WhatsApp",
+        lbl_name: "Nombre",
+        lbl_company: "Empresa / Planta",
+        lbl_phone: "Teléfono / WhatsApp",
+        lbl_email: "Correo electrónico",
+        lbl_service: "Área de servicio",
+        lbl_urgency: "Urgencia",
+        lbl_details: "Tipo de refrigerante, equipo o requerimiento",
         opt_default: "Seleccione el área de servicio...",
-        opt_1: "Gestión Integral de Sustancias Refrigerantes",
-        opt_2: "Gestión y Disposición de Equipos Frigoríficos",
-        opt_3: "Refrigeración Industrial y Comercial",
-        opt_4: "Ingeniería Mecánica, Industrial y Electromecánica",
-        form_submit: "Enviar Solicitud",
-        form_status: "Solicitud enviada. Le contactaremos pronto.",
+        opt_1: "Refrigerantes",
+        opt_2: "Disposición de equipos",
+        opt_3: "Refrigeración y climatización",
+        opt_4: "Ingeniería",
+        urg_default: "Seleccione la urgencia...",
+        urg_scheduled: "Cotización programada",
+        urg_priority: "Atención prioritaria / Paro",
+        err_name: "Escriba el nombre de contacto.",
+        err_company: "Escriba la empresa o planta.",
+        err_phone: "Escriba un teléfono o WhatsApp válido.",
+        err_email: "Escriba un correo electrónico válido.",
+        err_service: "Seleccione el área de servicio.",
+        err_urgency: "Seleccione la urgencia.",
+        err_details: "Describa el refrigerante, el equipo o el requerimiento.",
+        form_submit: "Enviar solicitud",
+        form_status: "Solicitud recibida. Le contactaremos pronto.",
         form_sending: "Enviando solicitud...",
-        form_error: "No se pudo enviar la solicitud. Intente de nuevo o escriba a contecwn@gmail.com.",
+        form_error: "No se pudo enviar la solicitud. Intente de nuevo o escriba a",
         footer_text: "© 2026 CONTEC. Gestión integral de refrigerantes, equipos frigoríficos e ingeniería en San Pedro Sula, Honduras."
       },
       en: {
@@ -973,74 +1191,176 @@
         services_title: "Our Main Services",
         services_subtitle: "Centralized technical capacity and infrastructure for commercial and industrial operations.",
         s1_tag: "01 / Refrigerants",
-        s1_title: "Integrated Refrigerant Management",
-        s1_desc: "We keep gases out of the atmosphere through controlled recovery, custody and conditioning.",
-        s1_i1: "Refrigerant gas recovery",
-        s1_i2: "Refrigerant recycling and reclamation",
-        s1_i3: "Collection, transport, storage and custody",
-        s1_i4: "Handling of ozone-depleting substances (ODS) and other refrigerants",
+        s1_title: "Refrigerant management",
+        s1_desc: "Recovery, custody and conditioning that keep gases out of the atmosphere.",
+        s1_i1: "Gas recovery",
+        s1_i2: "Recycling and reclamation",
+        s1_i3: "Collection, transport and custody",
+        s1_i4: "ODS and other refrigerant handling",
         s2_tag: "02 / Refrigeration Equipment",
-        s2_title: "Refrigeration Equipment Management and Disposal",
-        s2_desc: "A specialized facility for receiving, assessing and environmentally sound treatment of retired RAC equipment.",
-        s2_i1: "Collection, transport, receiving, storage and warehousing",
-        s2_i2: "Technical assessment, refrigerant recovery and disassembly",
-        s2_i3: "Separation and recovery of reusable components and materials",
-        s2_i4: "Conversion, retrofit and rebuild when technically viable",
+        s2_title: "Refrigeration equipment disposal",
+        s2_desc: "Receiving, assessment and treatment of retired RAC equipment.",
+        s2_i1: "Collection, transport and storage",
+        s2_i2: "Assessment and gas recovery",
+        s2_i3: "Separation of reusable materials",
+        s2_i4: "Retrofit when it is viable",
         s3_tag: "03 / Refrigeration and HVAC",
-        s3_title: "Industrial and Commercial Refrigeration",
-        s3_desc: "Installation plus preventive and corrective maintenance for critical cooling and air-conditioning systems.",
-        s3_i1: "Industrial, commercial and domestic systems, including ammonia (NH3)",
-        s3_i2: "Chilled-water systems (chillers), direct expansion and VRF",
-        s3_i3: "Ductwork design and fabrication, and shell-and-tube heat exchangers",
-        s3_i4: "Preventive and corrective maintenance of RAC equipment",
+        s3_title: "Refrigeration and HVAC",
+        s3_desc: "Installation and maintenance for industrial cooling, commercial cooling and HVAC.",
+        s3_i1: "Ammonia (NH3) systems",
+        s3_i2: "Chillers, direct expansion and VRF",
+        s3_i3: "Ductwork and shell-and-tube exchangers",
+        s3_i4: "Preventive and corrective maintenance",
         s4_tag: "04 / Engineering",
-        s4_title: "Mechanical, Industrial and Electromechanical Engineering",
-        s4_desc: "Specialized support for structures, piping, installations and electrical systems in plants and commercial sites.",
+        s4_title: "Electromechanical engineering",
+        s4_desc: "Structures, piping, installation and electrical systems.",
         s4_i1: "TIG, argon and arc welding",
-        s4_i2: "Fabrication and repair of metal structures, tanks and machinery",
-        s4_i3: "Industrial piping, fluid transport and electromechanical installation",
-        s4_i4: "Industrial and commercial electrical work, plus electrical and mechanical maintenance",
+        s4_i2: "Structures, tanks and machinery",
+        s4_i3: "Piping and electromechanical installation",
+        s4_i4: "Industrial and commercial electrical work",
         vp_badge: "OUR VALUE PROPOSITION",
-        vp_title: "A strategic partner for responsible management of your RAC assets.",
-        vp_p1: "CONTEC aims to be a strategic partner for companies in Honduras that need reliable solutions for refrigeration equipment, refrigerants and industrial operations.",
-        vp_p2: "We bring collection, transport, recovery, storage, treatment and end-of-life equipment management together in one provider, adapted to each client.",
-        vp_l1: "<strong>Sound environmental practice:</strong> Active prevention of refrigerant emissions to the atmosphere.",
-        vp_l2: "<strong>Responsible recovery:</strong> Separation of reusable materials, and rebuild or retrofit when it is viable.",
-        vp_l3: "<strong>Operational continuity:</strong> Full technical response in industrial refrigeration, commercial refrigeration and electromechanical work.",
+        vp_title: "One chain of custody, from the plant to the record.",
+        vp_p1: "CONTEC brings assessment, recovery and disposal together so each job has one technical owner and a continuous record.",
+        vp_p2: "Clients get lower environmental and regulatory risk, and fewer interruptions when cooling or the plant cannot stop.",
+        vp_l1: "<strong>Single chain of custody:</strong> One crew, from the assessment through the disposal record.",
+        vp_l2: "<strong>Lower environmental and regulatory risk:</strong> Controlled recovery and responsible disposal, with a record of the work.",
+        vp_l3: "<strong>Operational continuity:</strong> A technical response when a cooling system cannot be shut down.",
+        vp_l4: "<strong>Technical traceability:</strong> Prior assessment, controlled custody, and a recovery and disposal record.",
+        trust_sectors_title: "Sectors served",
+        trust_s1: "Industrial and processing plants",
+        trust_s2: "Cold rooms and logistics",
+        trust_s3: "Supermarkets and retail",
+        trust_s4: "Commercial buildings and infrastructure",
+        trust_trace_title: "Traceability and technical backup",
+        trust_t1: "Prior technical assessment",
+        trust_t2: "Controlled custody",
+        trust_t3: "Recovery record and responsible disposal",
         gal_title: "Field Work and Infrastructure",
         gal_subtitle: "Real records of technical work on refrigeration systems and industrial equipment.",
-        gal_1_alt: "Ammonia piping and blue cladding",
-        gal_1_title: "Ammonia Piping and Systems",
-        gal_1_desc: "Industrial cladding and plant installation.",
-        gal_2_alt: "Bitzer compressor service on an R-507 cold-room rack",
-        gal_2_title: "R-507 Rack and Compressor Service",
-        gal_2_desc: "Specialized technical work on cold-room systems.",
-        gal_3_alt: "Evaporative condenser maintenance and fan assembly",
-        gal_3_title: "Evaporative Condensers and Major Equipment",
-        gal_3_desc: "Repair, fan blades and maintenance of high-capacity equipment.",
-        gal_more_alt: "CONTEC field operation",
-        gal_more_title: "Field Operations",
-        gal_more_desc: "Refrigeration work, equipment disposal and installations.",
-        form_title: "Request Information or a Quote",
-        form_desc: "Tell us which refrigerant, RAC equipment or industrial requirement you need to manage, and our team will get in touch.",
-        form_note: "Focused on commercial companies, industrial plants and infrastructure managers.",
-        ph_company: "Company and contact name",
-        ph_email: "Email address",
-        ph_details: "Equipment, refrigerant or scope details...",
+        gal_f_all: "All",
+        gal_f_ammonia: "Ammonia and piping",
+        gal_f_racks: "Racks and compressors",
+        gal_f_condensers: "Condensers and equipment",
+        gal_f_disposal: "Disposal and field",
+        gal_cat_ammonia: "Ammonia and piping",
+        gal_cat_racks: "Racks and compressors",
+        gal_cat_condensers: "Condensers and equipment",
+        gal_cat_disposal: "Disposal and field",
+        g_piping: "Ammonia piping and systems",
+        g_plant: "Machine room with blue piping",
+        g_vessel: "Ammonia vessel and pipe rack",
+        g_bitzer_rack: "Bitzer R-507 rack",
+        g_compressor_service: "Compressor service",
+        g_bitzer_service: "Bitzer compressor on a skid",
+        g_holding: "Holding compressor",
+        g_evap_cond: "Evaporative condenser",
+        g_tower: "Cooling tower",
+        g_fan: "Condenser fan blades",
+        g_housing: "Condenser housing",
+        g_chiller: "Chiller with panels open",
+        g_cond_unit: "Condensing unit",
+        g_bank: "Condenser bank",
+        g_walkway: "Condenser walkway",
+        g_dock: "Dock condensers",
+        g_coil_wash: "Coil wash",
+        g_cond_clean: "Condenser cleaning",
+        g_wash_pipe: "Wash beside process piping",
+        g_chiller_clean: "Chiller interior cleaning",
+        g_evap_service: "Evaporator service",
+        g_coils: "Separated coils",
+        g_panels: "Panels and insulation",
+        g_cabinets: "Cabinet disassembly",
+        g_sorted: "Sorted material",
+        g_coil_store: "Coil storage",
+        g_upright: "Upright unit removal",
+        g_cabinet_rec: "Cabinet recovery",
+        g_cab_wash: "Commercial cabinet wash",
+        g_fouled: "Fouled condenser",
+        g_before: "Compressor before cleaning",
+        g_after: "Compressor after cleaning",
+        g_cylinders: "Cylinder recovery",
+        g_manifold: "Manifold and scale",
+        g_onsite: "On-site recovery",
+        g_solar: "Solar field and inverters",
+        g_trays: "Cable trays",
+        g_panel: "Distribution panel",
+        form_title: "Request information or a quote",
+        form_desc: "Tell us the refrigerant, equipment or shutdown you need handled. We reply with the next step.",
+        form_note: "For plants, cold rooms, retail and commercial buildings.",
+        cta_call: "Call",
+        cta_whatsapp: "WhatsApp",
+        lbl_name: "Name",
+        lbl_company: "Company / Plant",
+        lbl_phone: "Phone / WhatsApp",
+        lbl_email: "Email",
+        lbl_service: "Service area",
+        lbl_urgency: "Urgency",
+        lbl_details: "Refrigerant, equipment or requirement",
         opt_default: "Select a service area...",
-        opt_1: "Integrated Refrigerant Management",
-        opt_2: "Refrigeration Equipment Management and Disposal",
-        opt_3: "Industrial and Commercial Refrigeration",
-        opt_4: "Mechanical, Industrial and Electromechanical Engineering",
-        form_submit: "Send Request",
-        form_status: "Request sent. We will contact you soon.",
+        opt_1: "Refrigerants",
+        opt_2: "Equipment disposal",
+        opt_3: "Refrigeration and HVAC",
+        opt_4: "Engineering",
+        urg_default: "Select urgency...",
+        urg_scheduled: "Scheduled quote",
+        urg_priority: "Priority response / shutdown",
+        err_name: "Enter a contact name.",
+        err_company: "Enter the company or plant.",
+        err_phone: "Enter a valid phone or WhatsApp number.",
+        err_email: "Enter a valid email address.",
+        err_service: "Select a service area.",
+        err_urgency: "Select the urgency.",
+        err_details: "Describe the refrigerant, equipment or requirement.",
+        form_submit: "Send request",
+        form_status: "Request received. We will contact you soon.",
         form_sending: "Sending request...",
-        form_error: "The request could not be sent. Try again or email contecwn@gmail.com.",
+        form_error: "The request could not be sent. Try again or email",
         footer_text: "© 2026 CONTEC. Integrated management of refrigerants, refrigeration equipment and engineering in San Pedro Sula, Honduras."
       }
     };
 
-    const htmlKeys = new Set(["vp_l1", "vp_l2", "vp_l3"]);
+    // TODO: swap email to an @contechs.co address when that inbox is active.
+    const SITE = {
+      email: "contecwn@gmail.com",
+      phoneDisplay: "(+504) 9811-4628",
+      phoneTel: "+50498114628",
+      whatsapp: "50498114628",
+      address: "Bo. Guadalupe, 20 y 21 Calle, 4 ave., Sector N.E., San Pedro Sula, Honduras.",
+      streetAddress: "Bo. Guadalupe, 20 y 21 Calle, 4 ave., Sector N.E."
+    };
+
+    const htmlKeys = new Set(["vp_l1", "vp_l2", "vp_l3", "vp_l4"]);
+
+    function applyContact() {
+      const mail = "mailto:" + SITE.email;
+      const tel = "tel:" + SITE.phoneTel;
+      const wa = "https://wa.me/" + SITE.whatsapp;
+      document.querySelectorAll("[data-contact='email']").forEach((el) => {
+        el.textContent = SITE.email;
+        if (el.tagName === "A") el.setAttribute("href", mail);
+      });
+      document.querySelectorAll("a[data-contact='phone']").forEach((el) => {
+        el.setAttribute("href", tel);
+        if (!el.classList.contains("btn")) el.textContent = SITE.phoneDisplay;
+      });
+      document.querySelectorAll("a[data-contact='whatsapp']").forEach((el) => {
+        el.setAttribute("href", wa);
+      });
+      document.querySelectorAll("[data-contact='address']").forEach((el) => {
+        el.textContent = SITE.address;
+      });
+      const quoteForm = document.getElementById("quote-form");
+      if (quoteForm) quoteForm.action = "https://formspree.io/" + SITE.email;
+      const ld = document.querySelector('script[type="application/ld+json"]');
+      if (!ld) return;
+      try {
+        const data = JSON.parse(ld.textContent);
+        data.email = SITE.email;
+        data.telephone = SITE.phoneTel;
+        if (data.address) data.address.streetAddress = SITE.streetAddress;
+        ld.textContent = JSON.stringify(data);
+      } catch (err) {}
+    }
 
     function applyLanguage(lang) {
       const copy = translations[lang] || translations.es;
@@ -1072,6 +1392,10 @@
         btn.classList.toggle("active", btn.dataset.lang === lang);
         btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
       });
+      const filters = document.querySelector(".filters");
+      if (filters) filters.setAttribute("aria-label", lang === "en" ? "Gallery filters" : "Filtros de galería");
+      const submit = document.querySelector("#quote-form [type=submit]");
+      if (submit && !submit.disabled && copy.form_submit) submit.textContent = copy.form_submit;
       try { localStorage.setItem("contec-lang", lang); } catch (err) {}
     }
 
@@ -1092,26 +1416,86 @@
       link.addEventListener("click", () => setMenuOpen(false));
     });
 
-    document.getElementById("quote-form").addEventListener("submit", async (event) => {
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach((item) => {
+          const on = item === btn;
+          item.classList.toggle("active", on);
+          item.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        document.querySelectorAll(".photo-card").forEach((card) => {
+          card.classList.toggle("is-hidden", filter !== "all" && card.dataset.cat !== filter);
+        });
+      });
+    });
+
+    const quoteForm = document.getElementById("quote-form");
+    function quoteCopy() {
+      return translations[document.documentElement.lang === "en" ? "en" : "es"];
+    }
+    function setStatus(status, kind, message) {
+      status.classList.remove("error", "is-success");
+      if (kind) status.classList.add(kind);
+      status.textContent = message;
+    }
+    function validateQuote(form, copy) {
+      const checks = [
+        ["name", (value) => value.trim().length >= 2, copy.err_name],
+        ["company", (value) => value.trim().length >= 2, copy.err_company],
+        ["phone", (value) => value.replace(/\D/g, "").length >= 8, copy.err_phone],
+        ["email", (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()), copy.err_email],
+        ["service", (value) => value !== "", copy.err_service],
+        ["urgency", (value) => value !== "", copy.err_urgency],
+        ["details", (value) => value.trim().length >= 8, copy.err_details]
+      ];
+      form.querySelectorAll(".field").forEach((field) => field.classList.remove("is-invalid"));
+      for (const [name, ok, message] of checks) {
+        const input = form.elements[name];
+        if (ok(input.value)) {
+          input.removeAttribute("aria-invalid");
+          continue;
+        }
+        input.closest(".field").classList.add("is-invalid");
+        input.setAttribute("aria-invalid", "true");
+        input.focus();
+        return message;
+      }
+      return "";
+    }
+    quoteForm.querySelectorAll("input, select, textarea").forEach((input) => {
+      input.addEventListener("input", () => {
+        input.removeAttribute("aria-invalid");
+        input.closest(".field")?.classList.remove("is-invalid");
+      });
+    });
+    quoteForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
-      const lang = document.documentElement.lang === "en" ? "en" : "es";
-      const copy = translations[lang];
+      const copy = quoteCopy();
       const status = document.getElementById("form-status");
       const button = form.querySelector("[type=submit]");
+      const problem = validateQuote(form, copy);
+      if (problem) {
+        setStatus(status, "error", problem);
+        return;
+      }
       if (form.elements._gotcha.value) {
-        status.classList.remove("error");
-        status.textContent = copy.form_status;
+        setStatus(status, "is-success", copy.form_status);
         form.reset();
         return;
       }
       const data = new FormData(form);
-      const serviceSelect = form.querySelector("[name=service]");
-      data.set("service", serviceSelect.options[serviceSelect.selectedIndex].textContent);
+      ["service", "urgency"].forEach((name) => {
+        const select = form.elements[name];
+        data.set(name, select.options[select.selectedIndex].textContent.trim());
+      });
+      const lang = document.documentElement.lang === "en" ? "en" : "es";
       data.set("_subject", lang === "en" ? "CONTEC quote request" : "Solicitud de cotización CONTEC");
-      status.classList.remove("error");
-      status.textContent = copy.form_sending;
+      setStatus(status, "", copy.form_sending);
       button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.textContent = copy.form_sending;
       try {
         const response = await fetch(form.action, {
           method: "POST",
@@ -1119,20 +1503,22 @@
           headers: { Accept: "application/json" }
         });
         if (response.ok) {
-          status.textContent = copy.form_status;
+          setStatus(status, "is-success", copy.form_status);
           form.reset();
+          status.focus();
         } else {
-          status.classList.add("error");
-          status.textContent = copy.form_error;
+          setStatus(status, "error", copy.form_error + " " + SITE.email + ".");
         }
       } catch (err) {
-        status.classList.add("error");
-        status.textContent = copy.form_error;
+        setStatus(status, "error", copy.form_error + " " + SITE.email + ".");
       } finally {
         button.disabled = false;
+        button.removeAttribute("aria-busy");
+        button.textContent = quoteCopy().form_submit;
       }
     });
 
+    applyContact();
     let saved = "es";
     try { saved = localStorage.getItem("contec-lang") || "es"; } catch (err) {}
     window.applyLanguage = applyLanguage;
